@@ -1,5 +1,3 @@
-# COMPLETE MCP, ADK, Big Query and Rag  Assistant (https://bigquery-semantic-search.web.app/)
-
 # BigQuery RAG MCP Server
 
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -27,23 +25,23 @@ This repository owns the **retrieval layer** of a larger document-grounded chatb
 The service URL is intentionally not browser-public. A caller must have `roles/run.invoker` on the service and send a Google-signed identity token whose audience is the MCP base URL.
 
 ## End-to-end architecture
-
+![Secure BigQuery RAG and Google ADK Architecture](assets/secure-bigquery-rag-adk.png)
 ```text
 React application on Firebase Hosting
-        â”‚ Firebase ID token
-        â–¼
+        │ Firebase ID token
+        ▼
 ADK Agent API on Cloud Run
-        â”‚ Google service identity token
-        â–¼
-Private MCP service on Cloud Run  â—€â”€â”€ this repository
-        â”‚ parameterized BigQuery SQL
-        â–¼
+        │ Google service identity token
+        ▼
+Private MCP service on Cloud Run  ◀── this repository
+        │ parameterized BigQuery SQL
+        ▼
 AI.GENERATE_EMBEDDING
-        â”‚ 1,536-dimensional query vector
-        â–¼
+        │ 1,536-dimensional query vector
+        ▼
 BigQuery VECTOR_SEARCH (COSINE)
-        â”‚
-        â–¼
+        │
+        ▼
 Top document passages + page metadata
 ```
 
@@ -93,8 +91,8 @@ Validation:
 
 | Field | Rules |
 | --- | --- |
-| `query` | String, 2â€“500 characters |
-| `top_k` | Integer, 1â€“10; default `5` |
+| `query` | String, 2–500 characters |
+| `top_k` | Integer, 1–10; default `5` |
 
 Simplified output:
 
@@ -125,14 +123,14 @@ Simplified output:
 
 ```text
 bigquery-rag-mcp/
-â”œâ”€â”€ server.py                 # MCP tool, BigQuery query, health route
-â”œâ”€â”€ test_mcp.py               # In-process MCP regression test
-â”œâ”€â”€ test_deployed_mcp.py      # Authenticated test against Cloud Run
-â”œâ”€â”€ rag_client.py             # Local in-process RAG reference client
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ Dockerfile
-â”œâ”€â”€ .env.example
-â””â”€â”€ .gitignore
+├── server.py                 # MCP tool, BigQuery query, health route
+├── test_mcp.py               # In-process MCP regression test
+├── test_deployed_mcp.py      # Authenticated test against Cloud Run
+├── rag_client.py             # Local in-process RAG reference client
+├── requirements.txt
+├── Dockerfile
+├── .env.example
+└── .gitignore
 ```
 
 `rag_client.py` imports `mcp` from `server.py`, so it executes the tool in the same Python process. It is useful as a local reference or regression client, but it is **not part of the deployed production request path**. The companion ADK application calls this service remotely over `/mcp`.
@@ -271,7 +269,7 @@ Because `AI.GENERATE_EMBEDDING` uses the BigQuery Cloud resource connection, the
 
 In the Google Cloud console:
 
-1. Open **BigQuery â†’ your project â†’ Connections**.
+1. Open **BigQuery → your project → Connections**.
 2. Select `vertex_ai_connection` in `us-central1`.
 3. Select **Share**.
 4. Add `bigquery-rag-mcp-sa@bigquery-semantic-search.iam.gserviceaccount.com`.
@@ -435,7 +433,7 @@ Running semantic search with top_k=5
 Cloud Run metrics are available under:
 
 ```text
-Google Cloud Console â†’ Cloud Run â†’ bigquery-rag-mcp â†’ Metrics
+Google Cloud Console → Cloud Run → bigquery-rag-mcp → Metrics
 ```
 
 BigQuery query history and bytes processed are available in BigQuery job history or `INFORMATION_SCHEMA.JOBS_BY_PROJECT`.
