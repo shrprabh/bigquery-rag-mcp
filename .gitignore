@@ -1,0 +1,32 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Credentials
+credentials*.json
+*service-account*.json
+application_default_credentials.json
+
+# Logs and generated artifacts
+*.log
+*.db
+*.sqlite
+*.zip
+.DS_Store
+
+# Do not publish copyrighted source material
+*.pdf
+*.jsonl
+atomic_habits_chunks_clean.jsonl

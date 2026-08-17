@@ -1,0 +1,4 @@
+mcp[cli]>=2,<3
+google-cloud-bigquery>=3,<4
+google-genai
+pydantic>=2,<3
